@@ -9,8 +9,9 @@ docs/package.json
 docs/package-lock.json
 
 
-# Development hardware filenames (public copies use ecoconnect-main-board.*)
+# Development hardware filenames (public copies use ecoconnect-*-board.*)
 hardware/main-board/sensor-pico.*
+hardware/steam-board/Sensor_STEAM.*
 
 # OS / editor
 .DS_Store
@@ -21,4 +22,7 @@ node_modules/
 
 # Secret / maintainer-only
 device.json
+session.json
+.env
+.env.*
 README.internal.md

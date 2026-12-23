@@ -15,7 +15,7 @@ hero:
 
 features:
   - title: Docs
-    details: Getting started, tutorials, repo map, and FAQ — technical info in one place.
+    details: EcoCONNECT overview, technical information, Maker's Space hacks, and the AuraLinc manual — all in one place.
     link: /en/docs/
   - title: Workshop
     details: Classroom templates, worksheets, and short activities for educators.

@@ -1,58 +1,69 @@
-# What is AuraLinc EcoCONNECT?
+# What is EcoCONNECT?
 
-EcoCONNECT is an **open-source IoT device** that works with AuraLinc, an environmental monitoring system.
+EcoCONNECT is an **open-source LoRaWAN IoT device** for the AuraLinc environmental monitoring system.
 
-You can modify it, attach your own sensors, and add functions beyond environmental monitoring. It is a device you can **hack**.
+It runs on batteries for long periods, measures temperature, humidity, air pressure, and light, and sends the data over LoRaWAN.
+The schematics, PCB data, control code, and firmware are all public, so you are free to modify it, add your own sensors, or "hack" it for uses beyond environmental monitoring.
 
-We hope it is useful in school and community workshops, environmental monitoring in agriculture, and in clubs and makerspaces where people try IT engineering.
+Use it in school and community workshops, for environmental monitoring on farms, or in clubs and maker spaces taking on IT engineering.
 
-## About this site
+![summary](/images/docs/pict-main-board-summary.png)
 
-| Section | Contents |
+## Components
+
+EcoCONNECT consists of the following parts.
+
+| Component | Role | Availability |
+| --- | --- | --- |
+| Main board | Carries the Pico 2 and LoRaWAN module; handles data processing and transmission | Open hardware (CERN-OHL-P) |
+| STEAM sensor board | Carries the temperature, humidity, pressure, and light sensors | Open hardware (CERN-OHL-P) |
+| Control code (`main.py` etc.) | MicroPython code that controls measurement, transmission, and sleep | Open source (MIT) |
+| Pico 2 custom firmware | MicroPython with a built-in low-power module | Open source (MIT) |
+| Soil sensor | Measures soil moisture, temperature, and EC (for the AuraLinc commercial edition) | Not public |
+
+::: info
+The soil sensor is closed hardware, so this community does not cover its circuit or control details.
+:::
+
+## Specifications
+
+| Item | Details |
 | --- | --- |
-| [Tutorials](/en/docs/auralinc/tutorials/) | Activities you follow step by step |
-| [Docs](/en/docs/) | Technical notes and FAQ |
-| [Workshop materials](/en/steam/) | Templates for workshops |
-| [Community](/en/community/) | Sharing projects and information |
+| MPU | Raspberry Pi Pico 2 (RP2350) |
+| Communication | LoRaWAN (A660-900T22, AS923 / Japan 920 MHz band, Class A, OTAA) |
+| Sensors | Temperature, humidity, pressure (BME280); light (BH1750) |
+| Sensor bus | I2C (GP20 = SDA / GP21 = SCL, 400 kHz) |
+| Power | 3x AA alkaline batteries, or USB (Micro USB) |
+| Language | MicroPython (with custom modules) |
+| Transmission interval | Every 2 hours (default; change with `SLEEP_TIME_MS` in `main.py`) |
+| Idle behavior | Deep sleep using RP2350 POWMAN (reboots on wake-up and runs `main.py`) |
+| Expansion | GPIO expansion connectors (J4 / J6), add-on board connectors (J5 / J8) |
+| Design tool | KiCad |
 
-## Open the black box
+## How it works
 
-You can see how it works. You can extend it as you like. You can update it together with others.
+1. Wake up (power on, or return from deep sleep)
+2. Check the LoRaWAN network connection (join via OTAA if not connected)
+3. Measure with the sensors
+4. Send the data
+5. Deep sleep (2 hours), then back to step 1
 
-From software (OSS) source code to hardware (OSHWA) design files, the “inside” is open.
+## Technical documents
 
-**You can see how it works:**
+To learn more about what is inside EcoCONNECT, see [Technical information](./tech/).
 
-There is no black box. You can check with your own eyes how it runs and how it is built.
+| Document | Contents |
+| --- | --- |
+| [Main board](./tech/main-board) | Board structure, connectors, pin assignments, schematic |
+| [STEAM sensor board](./tech/steam-board) | Sensors, connectors, cabling |
+| [Control code (main.py)](./tech/firmware-main) | Measurement, transmission, sleep logic, and settings |
+| [Pico 2 custom firmware](./tech/firmware-pico2) | Low-power module `board_power` and how to flash it |
 
-**You can extend it as you like:**
+## Let's hack
 
-Add a feature in code, or make a new part on a 3D printer. That choice is yours.
+| Document | Contents |
+| --- | --- |
+| [Build custom firmware for Pico 2](./hack/custom-firmware) | Add your own C module to MicroPython |
+| [Build a minimal LoRaWAN environment](./hack/lorawan) | Receive EcoCONNECT data with a gateway and ChirpStack |
 
-**You can update it with others:**
-
-When you share an improvement or an idea with the community, it can help someone else’s problem. When you get stuck, you can think it through with the community and look for a solution.
-
-## What you can do in the community (you do not have to be a developer)
-
-Your idea can move the world a little.
-
-Just using it is only the start.
-
-* **Share what you tried, and photos** (the best kind of feedback)
-
-* **Report “I used it this way”** (that can reveal a new possibility)
-
-* **Say “this part was hard to understand”** (that improves the manual and the design)
-
-* **Of course, write code or improve the hardware** (updates are very welcome)
-
-One person’s idea reaches people everywhere, and ideas from everywhere come back to you.
-
-Writing a line of code is not the only way to take part.
-
-“This change made it easier.” “I found this way to use it.”
-
-— One report like that can be a real help to users everywhere.
-
-Welcome to a community where you take technology into your own hands and connect with the world.
+If you use the AuraLinc dashboard (commercial edition), see [Use with AuraLinc](./auralinc/).

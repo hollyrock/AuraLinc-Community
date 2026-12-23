@@ -1,15 +1,16 @@
 # Documentation
 
-Technical documentation for EcoCONNECT: getting started, tutorials, where files live in the repository, and FAQ.
+Technical documentation for EcoCONNECT: device overview, repository layout, technical details, hacking guides, and the AuraLinc manual.
 
 ## Contents
 
 | Page | What you’ll find |
 | --- | --- |
-| [What is EcoCONNECT?](./what-is-ecoconnect) | Project overview |
-| [Repo map](./repo-map) | Public file locations |
-| [Technical information](./getting-started) | A step further into how to use the device |
-| [Use with AuraLinc](./auralinc/tutorials/) | Manual for AuraLinc (commercial edition) |
+| [What is EcoCONNECT?](./what-is-ecoconnect) | Overview of EcoCONNECT |
+| [Repo map](./repo-map) | Where the public files live |
+| [Technical information](./tech/) | EcoCONNECT, taken apart |
+| [Maker's Space](./hack/) | A step further with EcoCONNECT |
+| [Use with AuraLinc](./auralinc/) | Manual for AuraLinc (commercial edition) |
 
 Share ideas and questions in the [Community plaza](/en/community/).
 Materials for education are in [Workshop materials](/en/steam/).

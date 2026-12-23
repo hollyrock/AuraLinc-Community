@@ -15,7 +15,7 @@ hero:
 
 features:
   - title: ドキュメント
-    details: はじめ方、チュートリアル、技術情報はここに集約しています。
+    details: EcoCONNECT の概要、技術情報、Maker's Space（ハック）、AuraLinc のマニュアルをここに集約しています。
     link: /docs/
   - title: ワークショップ資料
     details: ワークショップや学校での利用に役立つテンプレート、ワークシート、短い活動例があります。
